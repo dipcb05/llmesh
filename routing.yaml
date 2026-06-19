@@ -1,0 +1,71 @@
+# Operators can change routing behavior here without touching Python code.
+# The Router Agent receives this file as plain text in its system prompt.
+
+rules:
+  - name: Short creative work
+    instruction: Prefer Groq for short creative tasks under 500 output tokens when the user asks for brainstorming, slogans, social copy, or quick rewrites.
+
+  - name: Agentic coding and code review
+    instruction: Use Anthropic for coding-agent work, code review, diff analysis, architecture critique, refactoring advice, or subtle reasoning about bugs.
+
+  - name: Cost guardrail
+    instruction: If the likely total cost of the request exceeds $0.01 and the request does not require a hosted frontier model, fall back to Ollama.
+
+  - name: OpenAI default
+    instruction: Use OpenAI for general chat, extraction, summarization, tool-friendly structured JSON, and requests where model reliability matters more than the lowest latency.
+
+  - name: Local privacy
+    instruction: Use Ollama for private drafts, local-only processing, experiments, or when the user explicitly asks not to send content to a hosted provider.
+
+models:
+  openai:
+    default: gpt-4o-mini
+    alternatives:
+      - gpt-4o
+      - gpt-4.1-mini
+  anthropic:
+    default: claude-3-5-haiku-latest
+    alternatives:
+      - claude-3-5-sonnet-latest
+  groq:
+    default: llama-3.1-8b-instant
+    alternatives:
+      - llama-3.3-70b-versatile
+  ollama:
+    default: llama3.1
+    alternatives:
+      - mistral
+      - qwen2.5-coder
+
+pricing:
+  openai:
+    gpt-4o-mini:
+      input_per_1m: 0.15
+      output_per_1m: 0.60
+    gpt-4o:
+      input_per_1m: 5.00
+      output_per_1m: 15.00
+  anthropic:
+    claude-3-5-haiku-latest:
+      input_per_1m: 0.80
+      output_per_1m: 4.00
+    claude-3-5-sonnet-latest:
+      input_per_1m: 3.00
+      output_per_1m: 15.00
+  groq:
+    llama-3.1-8b-instant:
+      input_per_1m: 0.05
+      output_per_1m: 0.08
+    llama-3.3-70b-versatile:
+      input_per_1m: 0.59
+      output_per_1m: 0.79
+  ollama:
+    llama3.1:
+      input_per_1m: 0.00
+      output_per_1m: 0.00
+    mistral:
+      input_per_1m: 0.00
+      output_per_1m: 0.00
+    qwen2.5-coder:
+      input_per_1m: 0.00
+      output_per_1m: 0.00

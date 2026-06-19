@@ -1,0 +1,91 @@
+{
+  "name": "llmesh-vscode",
+  "displayName": "LLMesh Router",
+  "description": "Agentic coding commands powered by a local or hosted LLMesh router service.",
+  "version": "0.1.0",
+  "publisher": "llmesh",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:llmesh.askSelection",
+    "onCommand:llmesh.rewriteSelection",
+    "onCommand:llmesh.explainRoute",
+    "onCommand:llmesh.openDecisionLog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "llmesh.askSelection",
+        "title": "LLMesh: Ask About Selection"
+      },
+      {
+        "command": "llmesh.rewriteSelection",
+        "title": "LLMesh: Rewrite Selection"
+      },
+      {
+        "command": "llmesh.explainRoute",
+        "title": "LLMesh: Explain Route For Selection"
+      },
+      {
+        "command": "llmesh.openDecisionLog",
+        "title": "LLMesh: Open Decision Log"
+      }
+    ],
+    "configuration": {
+      "title": "LLMesh",
+      "properties": {
+        "llmesh.serviceUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Base URL of the LLMesh service."
+        },
+        "llmesh.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional bearer token for the LLMesh service."
+        },
+        "llmesh.maxTokens": {
+          "type": "number",
+          "default": 1200,
+          "description": "Maximum output tokens for coding commands."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "llmesh.askSelection",
+          "group": "llmesh@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "llmesh.rewriteSelection",
+          "group": "llmesh@2",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "llmesh.explainRoute",
+          "group": "llmesh@3",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.84.0",
+    "typescript": "^5.4.0"
+  }
+}
